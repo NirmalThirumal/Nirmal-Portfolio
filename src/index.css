@@ -1,0 +1,71 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+
+:root {
+  font-family: 'Inter', sans-serif;
+  color: #171717;
+  background: #ffffff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Portfolio color palette */
+  --color-primary: #171717;
+  --color-secondary: #737373;
+  --color-muted: #a3a3a3;
+  --color-border: #e5e5e5;
+  --color-background: #ffffff;
+  --color-surface: #f8fafc;
+
+  /* Dark blue accent */
+  --color-accent: #1e3a5f;
+  --color-accent-hover: #294d78;
+  --color-accent-light: #edf2f8;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--color-background);
+  color: var(--color-primary);
+}
+
+body, button, input, textarea {
+  font-family: 'Inter', sans-serif;
+}
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+::selection {
+  background: #171717;
+  color: #ffffff;
+}

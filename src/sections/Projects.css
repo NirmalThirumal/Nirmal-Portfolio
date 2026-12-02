@@ -1,0 +1,232 @@
+
+.projects-section {
+  background: var(--color-surface);
+}
+
+.projects-description {
+  max-width: 620px;
+  margin-top: -24px;
+  margin-bottom: 38px;
+  color: var(--color-secondary);
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 30px;
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.project-card:hover {
+  border-color: var(--color-accent);
+  transform: translateY(-3px);
+}
+
+.project-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 26px;
+}
+
+.project-number {
+  color: var(--color-accent);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.project-category {
+  padding: 8px 12px;
+  background: var(--color-accent-light);
+  color: var(--color-accent);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.project-title {
+  margin-bottom: 14px;
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.6px;
+}
+
+.project-description {
+  margin-bottom: 22px;
+  color: var(--color-secondary);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+/* Project screenshot gallery */
+
+.project-gallery-section {
+  margin-bottom: 25px;
+}
+
+.project-gallery-title {
+  margin-bottom: 14px;
+  color: var(--color-primary);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.project-gallery {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(0, 1fr)
+  );
+  gap: 10px;
+}
+
+.project-screenshot {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.project-screenshot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.project-screenshot:hover img {
+  transform: scale(1.04);
+}
+
+/* Project highlights */
+
+.project-highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.project-highlight {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.project-bullet {
+  width: 7px;
+  height: 7px;
+  margin-top: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.project-highlight p {
+  color: #525252;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* Technologies */
+
+.project-technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-border);
+}
+
+.project-tech-tag {
+  padding: 8px 11px;
+  background: var(--color-accent-light);
+  color: var(--color-accent);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* GitHub repository button */
+
+.project-card-footer {
+  display: flex;
+  align-items: center;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-border);
+}
+
+.project-github-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 16px;
+  background: var(--color-accent);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.2s ease, gap 0.2s ease;
+}
+
+.project-github-link:hover {
+  background: var(--color-accent-hover);
+  gap: 12px;
+}
+
+/* Responsive design */
+
+@media (max-width: 768px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-card {
+    padding: 23px;
+  }
+
+  .project-title {
+    font-size: 20px;
+  }
+
+  .project-description {
+    font-size: 14px;
+  }
+
+  .project-highlight p {
+    font-size: 13px;
+  }
+
+  .project-github-link {
+    font-size: 12px;
+  }
+
+  .projects-description {
+    margin-top: -12px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .project-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .project-screenshot {
+    aspect-ratio: 4 / 3;
+  }
+}

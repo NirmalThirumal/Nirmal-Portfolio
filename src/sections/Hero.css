@@ -1,0 +1,284 @@
+
+.hero {
+  min-height: calc(100vh - 76px);
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.hero-container {
+  position: relative;
+  padding-top: 70px;
+  padding-bottom: 100px;
+}
+
+/* Hero Layout */
+
+.hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  align-items: center;
+  gap: 65px;
+}
+
+.hero-content {
+  max-width: 720px;
+}
+
+/* Introduction */
+
+.hero-eyebrow {
+  margin-bottom: 26px;
+  color: var(--color-accent);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+}
+
+.hero-title {
+  font-size: clamp(48px, 6vw, 76px);
+  font-weight: 800;
+  letter-spacing: -4px;
+  line-height: 1.12;
+  color: var(--color-primary);
+}
+
+.hero-title span {
+  color: var(--color-accent);
+}
+
+.hero-subtitle {
+  margin-top: 24px;
+  font-size: clamp(21px, 2.5vw, 30px);
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.8px;
+  color: #294d78;
+}
+
+.hero-description {
+  max-width: 620px;
+  margin-top: 22px;
+  color: var(--color-secondary);
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+/* Hero Buttons */
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 34px;
+}
+
+.hero-button {
+  min-height: 50px;
+  padding: 0 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid var(--color-accent);
+  transition: all 0.2s ease;
+}
+
+.hero-button-primary {
+  background: var(--color-accent);
+  color: #ffffff;
+}
+
+.hero-button-primary:hover {
+  background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+}
+
+.hero-button-secondary {
+  background: #ffffff;
+  color: var(--color-accent);
+}
+
+.hero-button-secondary:hover {
+  background: var(--color-accent-light);
+}
+
+/* Social Links */
+
+.hero-socials {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  margin-top: 38px;
+}
+
+.hero-socials a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--color-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.hero-socials a:hover {
+  color: var(--color-accent);
+}
+
+/* Profile Photograph */
+
+.hero-image-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  justify-self: end;
+}
+
+.hero-image-frame {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--color-accent-light);
+  border: 1px solid #dce5f0;
+  border-radius: 8px;
+}
+
+.hero-profile-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+.hero-image-accent {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 18px;
+  right: -18px;
+  border: 2px solid var(--color-accent);
+  border-radius: 8px;
+}
+
+/* Scroll Indicator */
+
+.hero-scroll {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  transition: color 0.2s ease;
+}
+
+.hero-scroll:hover {
+  color: var(--color-accent);
+}
+
+/* Tablet */
+
+@media (max-width: 1024px) {
+  .hero-layout {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 40px;
+  }
+
+  .hero-title {
+    font-size: clamp(44px, 5.5vw, 65px);
+  }
+
+  .hero-image-wrapper {
+    max-width: 300px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: calc(100vh - 68px);
+  }
+
+  .hero-container {
+    padding-top: 55px;
+    padding-bottom: 90px;
+  }
+
+  .hero-layout {
+    grid-template-columns: 1fr;
+    gap: 38px;
+  }
+
+  .hero-image-wrapper {
+    order: -1;
+    width: 190px;
+    max-width: 190px;
+    justify-self: center;
+  }
+
+  .hero-image-accent {
+    top: 12px;
+    right: -12px;
+  }
+
+  .hero-content {
+    max-width: 100%;
+  }
+
+  .hero-eyebrow {
+    margin-bottom: 20px;
+    font-size: 11px;
+  }
+
+  .hero-title {
+    font-size: clamp(40px, 9vw, 58px);
+    letter-spacing: -3px;
+  }
+
+  .hero-subtitle {
+    margin-top: 20px;
+    font-size: 22px;
+  }
+
+  .hero-description {
+    font-size: 15px;
+  }
+
+  .hero-scroll {
+    right: auto;
+    left: 0;
+  }
+}
+
+@media (max-width: 400px) {
+  .hero-image-wrapper {
+    width: 165px;
+    max-width: 165px;
+  }
+
+  .hero-title {
+    font-size: 38px;
+  }
+
+  .hero-actions {
+    gap: 10px;
+  }
+
+  .hero-button {
+    padding: 0 15px;
+    font-size: 13px;
+  }
+}
