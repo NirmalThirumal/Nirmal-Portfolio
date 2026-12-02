@@ -7,7 +7,7 @@ import {
 
 import { FaGithub, FaLinkedin, FaEnvelope } from 'react-icons/fa';
 
-import profileImage from '../assets/images/profile.webp';
+import profileImage from "../assets/images/Profile.webp";
 
 import './Hero.css';
 
