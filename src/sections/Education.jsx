@@ -17,8 +17,12 @@ function Education() {
 
         <div className="education-timeline">
           {education.map((item, index) => (
-            <article className="education-item" key={item.qualification}>
-              <div className="education-marker">
+            <article
+              className="education-item"
+              key={item.qualification}
+              aria-labelledby={`education-qualification-${index}`}
+            >
+              <div className="education-marker" aria-hidden="true">
                 <GraduationCap size={19} />
               </div>
 
@@ -33,7 +37,10 @@ function Education() {
                   </span>
                 </div>
 
-                <h3 className="education-qualification">
+                <h3
+                  className="education-qualification"
+                  id={`education-qualification-${index}`}
+                >
                   {item.qualification}
                 </h3>
 

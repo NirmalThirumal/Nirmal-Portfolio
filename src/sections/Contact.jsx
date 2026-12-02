@@ -15,15 +15,23 @@ function Contact() {
   const handleSubmit = (event) => {
     event.preventDefault();
 
-    const formData = new FormData(event.target);
+    const formData = new FormData(event.currentTarget);
 
     const name = formData.get('name');
     const email = formData.get('email');
     const subject = formData.get('subject');
     const message = formData.get('message');
 
-    const mailtoLink = `mailto:nirmal.thirumal@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
-      `Hello Nirmal T,\n\n${message}\n\nRegards,\n${name}\n${email}`
+    const mailtoLink = `mailto:nirmal.thirumal@gmail.com?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(
+      `Hello Nirmal T,
+
+${message}
+
+Regards,
+${name}
+${email}`
     )}`;
 
     window.location.href = mailtoLink;
@@ -35,24 +43,28 @@ function Contact() {
       label: 'LinkedIn',
       value: 'Connect with me',
       link: 'https://www.linkedin.com/in/nirmalt2004/',
+      external: true,
     },
     {
       icon: Mail,
       label: 'Email',
       value: 'nirmal.thirumal@gmail.com',
       link: 'mailto:nirmal.thirumal@gmail.com',
+      external: false,
     },
     {
       icon: Phone,
       label: 'Phone',
       value: '+91 8903679672',
       link: 'tel:+918903679672',
+      external: false,
     },
     {
       icon: FaGithub,
       label: 'GitHub',
       value: 'Explore my repositories',
       link: 'https://github.com/NirmalThirumal',
+      external: true,
     },
   ];
 
@@ -69,7 +81,10 @@ function Contact() {
             <h3>Have an opportunity or a project in mind?</h3>
 
             <p className="contact-intro">
-              I'm open to entry-level opportunities in software development, AI-related fields, and full-stack development. Feel free to reach out. I'd be happy to connect and discuss how I can contribute.
+              I'm open to entry-level opportunities in software
+              development, AI-related fields, and full-stack
+              development. Feel free to reach out. I'd be happy
+              to connect and discuss how I can contribute.
             </p>
 
             <div className="contact-details">
@@ -80,19 +95,16 @@ function Contact() {
                   <a
                     href={item.link}
                     key={item.label}
-                    target={
-                      item.label === 'Email' || item.label === 'Phone'
-                        ? undefined
-                        : '_blank'
-                    }
+                    target={item.external ? '_blank' : undefined}
                     rel={
-                      item.label === 'Email' || item.label === 'Phone'
-                        ? undefined
-                        : 'noopener noreferrer'
+                      item.external
+                        ? 'noopener noreferrer'
+                        : undefined
                     }
                     className="contact-detail"
+                    aria-label={`${item.label}: ${item.value}`}
                   >
-                    <div className="contact-detail-icon">
+                    <div className="contact-detail-icon" aria-hidden="true">
                       <Icon size={20} />
                     </div>
 
@@ -101,14 +113,18 @@ function Contact() {
                       <p>{item.value}</p>
                     </div>
 
-                    <ArrowUpRight size={17} className="contact-detail-arrow" />
+                    <ArrowUpRight
+                      size={17}
+                      className="contact-detail-arrow"
+                      aria-hidden="true"
+                    />
                   </a>
                 );
               })}
             </div>
 
             <div className="contact-location">
-              <MapPin size={17} />
+              <MapPin size={17} aria-hidden="true" />
               <span>Puducherry, India</span>
             </div>
           </div>
@@ -118,7 +134,10 @@ function Contact() {
 
             <p>Fill in the details below to get in touch.</p>
 
-            <form className="contact-form" onSubmit={handleSubmit}>
+            <form
+              className="contact-form"
+              onSubmit={handleSubmit}
+            >
               <div className="form-group">
                 <label htmlFor="name">Your Name</label>
                 <input
@@ -126,6 +145,7 @@ function Contact() {
                   id="name"
                   name="name"
                   placeholder="Enter your name"
+                  autoComplete="name"
                   required
                 />
               </div>
@@ -137,6 +157,7 @@ function Contact() {
                   id="email"
                   name="email"
                   placeholder="Enter your email address"
+                  autoComplete="email"
                   required
                 />
               </div>
@@ -165,7 +186,7 @@ function Contact() {
 
               <button type="submit" className="contact-submit">
                 Send Message
-                <Send size={16} />
+                <Send size={16} aria-hidden="true" />
               </button>
             </form>
 

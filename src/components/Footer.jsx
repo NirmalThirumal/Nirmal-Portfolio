@@ -1,17 +1,21 @@
-
 import { ArrowUp, Heart } from 'lucide-react';
 import { FaGithub, FaLinkedin, FaEnvelope } from 'react-icons/fa';
+
 import './Footer.css';
 
 function Footer() {
-  const currentYear = new Date().getFullYear();
+  const currentYear = 2026;
 
   return (
     <footer className="footer">
       <div className="container">
         <div className="footer-content">
           <div className="footer-brand">
-            <a href="#home" className="footer-logo">
+            <a
+              href="#home"
+              className="footer-logo"
+              aria-label="Nirmal T - Back to home"
+            >
               NIRMAL T<span></span>
             </a>
 
@@ -28,14 +32,14 @@ function Footer() {
               rel="noopener noreferrer"
               aria-label="LinkedIn"
             >
-              <FaLinkedin size={19} />
+              <FaLinkedin size={19} aria-hidden="true" />
             </a>
 
             <a
               href="mailto:nirmal.thirumal@gmail.com"
               aria-label="Email"
             >
-              <FaEnvelope size={19} />
+              <FaEnvelope size={19} aria-hidden="true" />
             </a>
 
             <a
@@ -44,19 +48,27 @@ function Footer() {
               rel="noopener noreferrer"
               aria-label="GitHub"
             >
-              <FaGithub size={19} />
+              <FaGithub size={19} aria-hidden="true" />
             </a>
 
-            <a href="#home" className="back-to-top">
+            <a
+              href="#home"
+              className="back-to-top"
+            >
               Back to top
-              <ArrowUp size={15} />
+              <ArrowUp size={15} aria-hidden="true" />
             </a>
           </div>
         </div>
 
         <div className="footer-bottom">
-          <p>© {currentYear} Nirmal T All rights reserved.</p>
-          <p>Designed with <Heart size={13} /> and React.</p>
+          <p>
+            © {currentYear} Nirmal T. All rights reserved.
+          </p>
+
+          <p>
+            Designed with <Heart size={13} aria-label="love" /> and React.
+          </p>
         </div>
       </div>
     </footer>

@@ -169,3 +169,13 @@
     color: var(--color-accent-hover);
   }
 }
+
+.nav-link:focus-visible,
+.mobile-nav-link:focus-visible,
+.mobile-menu-button:focus-visible,
+.navbar-logo:focus-visible,
+.navbar-socials a:focus-visible,
+.mobile-socials a:focus-visible {
+  outline: 2px solid #4a90d9;
+  outline-offset: 4px;
+}

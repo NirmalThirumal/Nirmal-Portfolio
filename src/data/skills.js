@@ -33,7 +33,7 @@ export const skills = [
     items: ['SQL', 'MySQL', 'MongoDB'],
   },
   {
-    title: 'AI & Machine Learning',
+    title: 'AI, Machine Learning & Data Science',
     icon: BrainCircuit,
     items: [
       'Scikit-learn',

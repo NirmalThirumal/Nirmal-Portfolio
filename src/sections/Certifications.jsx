@@ -23,26 +23,28 @@ function Certifications() {
 
         <div className="certifications-grid">
           {certifications.map((certification, index) => (
-            <article className="certification-card" key={certification.title}>
+            <article
+              className="certification-card"
+              key={certification.title}
+              aria-labelledby={`certification-title-${index}`}
+            >
+              <div className="certification-preview">
+                <img
+                  src={certification.preview}
+                  alt={`${certification.title} certificate`}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
 
-              {/* Certificate Preview */}
-            <div className="certification-preview">
-            <img
-                src={certification.preview}
-                alt={`${certification.title} certificate`}
-                loading="lazy"
-            />
-            </div>
-
-              {/* Certificate Details */}
               <div className="certification-content">
                 <div className="certification-card-top">
-                  <div className="certification-icon">
+                  <div className="certification-icon" aria-hidden="true">
                     <Award size={22} />
                   </div>
 
-                  <span className="certification-number">
-                    0{index + 1}
+                  <span className="certification-number" aria-hidden="true">
+                    {String(index + 1).padStart(2, '0')}
                   </span>
                 </div>
 
@@ -50,7 +52,10 @@ function Certifications() {
                   {certification.category}
                 </span>
 
-                <h3 className="certification-title">
+                <h3
+                  className="certification-title"
+                  id={`certification-title-${index}`}
+                >
                   {certification.title}
                 </h3>
 
@@ -59,7 +64,7 @@ function Certifications() {
                 </p>
 
                 <div className="certification-footer">
-                  <span>{certification.date}</span>
+                  <time>{certification.date}</time>
 
                   {certification.verificationUrl && (
                     <a
@@ -67,14 +72,14 @@ function Certifications() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="certification-link"
+                      aria-label={`Verify ${certification.title} credential (opens in a new tab)`}
                     >
                       View Credential
-                      <ExternalLink size={15} />
+                      <ExternalLink size={15} aria-hidden="true" />
                     </a>
                   )}
                 </div>
               </div>
-
             </article>
           ))}
         </div>

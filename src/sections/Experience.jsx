@@ -17,20 +17,28 @@ function Experience() {
         />
 
         <div className="experience-timeline">
-          {experience.map((item) => (
-            <article className="experience-item" key={item.company}>
-              <div className="experience-marker">
+          {experience.map((item, index) => (
+            <article
+              className="experience-item"
+              key={`${item.company}-${item.role}`}
+              aria-labelledby={`experience-role-${index}`}
+            >
+              <div className="experience-marker" aria-hidden="true">
                 <BriefcaseBusiness size={18} />
               </div>
 
               <div className="experience-card">
+                {/* Internship Header */}
                 <div className="experience-card-header">
                   <div>
                     <span className="experience-type">
                       {item.type}
                     </span>
 
-                    <h3 className="experience-role">
+                    <h3
+                      className="experience-role"
+                      id={`experience-role-${index}`}
+                    >
                       {item.role}
                     </h3>
 
@@ -44,19 +52,37 @@ function Experience() {
                   </span>
                 </div>
 
-                <p className="experience-description">
-                  {item.description}
-                </p>
+                {/* Internship Experience */}
+                <div className="experience-content-section">
+                  <h4 className="experience-subheading">
+                    Internship Experience
+                  </h4>
 
-                <ul className="experience-responsibilities">
-                  {item.responsibilities.map((responsibility) => (
-                    <li key={responsibility}>
-                      {responsibility}
-                    </li>
-                  ))}
-                </ul>
+                  <p className="experience-description">
+                    {item.experienceSummary}
+                  </p>
+                </div>
 
-                <div className="experience-technologies">
+                {/* Project Contributions */}
+                <div className="experience-content-section">
+                  <h4 className="experience-subheading">
+                    Project Contributions
+                  </h4>
+
+                  <ul className="experience-responsibilities">
+                    {item.projectContributions.map((contribution) => (
+                      <li key={contribution}>
+                        {contribution}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Technologies */}
+                <div
+                  className="experience-technologies"
+                  aria-label="Technologies used"
+                >
                   {item.technologies.map((technology) => (
                     <span key={technology}>
                       {technology}
@@ -64,45 +90,53 @@ function Experience() {
                   ))}
                 </div>
 
-                <div className="experience-gallery-section">
-                  <h4 className="experience-gallery-title">
-                    Application Screenshots
-                  </h4>
+                {/* Application Screenshots */}
+                {item.screenshots?.length > 0 && (
+                  <div className="experience-gallery-section">
+                    <h4 className="experience-gallery-title">
+                      Application Screenshots
+                    </h4>
 
-                  <div
-                    className={`experience-gallery experience-gallery-${item.galleryType}`}
-                  >
-                    {item.screenshots.map((screenshot) => (
-                      <a
-                        className="experience-screenshot"
-                        href={screenshot.src}
-                        target="_blank"
-                        rel="noreferrer"
-                        key={screenshot.alt}
-                        aria-label={`View full image: ${screenshot.alt}`}
-                      >
-                        <img
-                          src={screenshot.src}
-                          alt={screenshot.alt}
-                          loading="lazy"
-                        />
-                      </a>
-                    ))}
+                    <div
+                      className={`experience-gallery experience-gallery-${item.galleryType}`}
+                    >
+                      {item.screenshots.map((screenshot) => (
+                        <a
+                          className="experience-screenshot"
+                          href={screenshot.src}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          key={screenshot.alt}
+                          aria-label={`View full image: ${screenshot.alt}`}
+                        >
+                          <img
+                            src={screenshot.src}
+                            alt={screenshot.alt}
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        </a>
+                      ))}
+                    </div>
                   </div>
-                </div>
+                )}
 
-                <div className="experience-card-footer">
-                  <a
-                    className="experience-github-link"
-                    href={item.githubUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <FaGithub size={18} />
-                    View GitHub Repository
-                    <ExternalLink size={15} />
-                  </a>
-                </div>
+                {/* GitHub Repository */}
+                {item.githubUrl && (
+                  <div className="experience-card-footer">
+                    <a
+                      className="experience-github-link"
+                      href={item.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`View ${item.company} internship project on GitHub (opens in a new tab)`}
+                    >
+                      <FaGithub size={18} aria-hidden="true" />
+                      View GitHub Repository
+                      <ExternalLink size={15} aria-hidden="true" />
+                    </a>
+                  </div>
+                )}
               </div>
             </article>
           ))}

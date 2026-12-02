@@ -295,3 +295,18 @@
     aspect-ratio: 4 / 3;
   }
 }
+
+
+/* Internship experience and project contribution sections */
+
+.experience-content-section {
+  margin-bottom: 24px;
+}
+
+.experience-subheading {
+  margin-bottom: 10px;
+  color: var(--color-primary);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+}

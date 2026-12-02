@@ -15,10 +15,15 @@ function Skills() {
         />
 
         <p className="skills-description">
-          Technical skills, technologies, and tools I use to develop applications, build intelligent solutions, and solve complex problems.
+          Technical skills, technologies, and tools I use to develop
+          applications, build intelligent solutions, and solve
+          complex problems.
         </p>
 
-        <div className="skills-grid">
+        <div
+          className="skills-grid"
+          aria-label="Technical skills and technologies"
+        >
           {skills.map((skill) => (
             <SkillCard
               key={skill.title}

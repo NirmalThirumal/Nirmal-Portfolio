@@ -13,7 +13,8 @@ export const certifications = [
     organization: 'Cisco Networking Academy',
     date: 'November 2026',
     category: 'Data Science',
-    verificationUrl: 'https://www.credly.com/badges/3f74e8ff-bfab-4b02-9449-4688e72221a1/public_url',
+    verificationUrl:
+      'https://www.credly.com/badges/3f74e8ff-bfab-4b02-9449-4688e72221a1/public_url',
     preview: '/certificates/previews/cisco-data-science.jpg',
   },
   {

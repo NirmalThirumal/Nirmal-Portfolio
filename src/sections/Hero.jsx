@@ -35,9 +35,7 @@ function Hero() {
             </h2>
 
             <p className="hero-description">
-              A Computer Science graduate passionate about software
-              development, artificial intelligence, and building
-              practical solutions through technology.
+              A Computer Science Engineering graduate specializing in Artificial Intelligence, Machine Learning, and Full-Stack Development. I am passionate about building practical software solutions and solving real-world problems through technology.
             </p>
 
             <div className="hero-actions">
@@ -93,8 +91,9 @@ function Hero() {
             <div className="hero-image-frame">
               <img
                 src={profileImage}
-                alt="Nirmal T - Computer Science Engineer"
+                alt="Nirmal T, Computer Science Engineer specializing in AI, Machine Learning, and Full-Stack Development"
                 className="hero-profile-image"
+                fetchPriority="high"
               />
             </div>
 
